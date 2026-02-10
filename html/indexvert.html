@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rocket29 – AI Agents for Business</title>
+  <meta name="description" content="Rocket29 builds vertical AI agents to automate communications, processes and business decisions." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Rocket29 – AI Agents for Business" />
+  <meta property="og:description" content="Vertical AI agents to automate your business processes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rocket29.ai" />
+
+  <style>
+    /* =================== DESIGN TOKENS =================== */
+    :root {
+      --bg: #0f1220;
+      --bg-card: #181c32;
+      --bg-card-hover: #1e2340;
+      --primary: #5b7cfa;
+      --primary-hover: #7b96ff;
+      --secondary: #7cfac6;
+      --accent: #38b6ff;
+      --text: #e6e8f0;
+      --muted: #9aa0c4;
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    /* =================== RESET =================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--primary); text-decoration: none; transition: color 0.2s; }
+    a:hover { color: var(--primary-hover); }
+
+    /* =================== SKIP LINK (a11y) =================== */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 0 0 var(--radius) var(--radius);
+      z-index: 100;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* =================== NAVBAR =================== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(15, 18, 32, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(91, 124, 250, 0.1);
+    }
+
+    .nav-brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: 0.9rem; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Language switcher */
+    .lang-switcher {
+      display: flex;
+      gap: 0.25rem;
+      background: var(--bg-card);
+      border-radius: 8px;
+      padding: 0.2rem;
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active { background: var(--primary); color: #fff; }
+
+    /* =================== HERO =================== */
+    header {
+      padding: clamp(3rem, 8vw, 6rem) 2rem;
+      text-align: center;
+      background: radial-gradient(circle at top, #1f2450, var(--bg));
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: 1rem;
+    }
+
+    header p {
+      max-width: 720px;
+      margin: 0 auto 2rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+    }
+
+    .cta {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .cta:hover { background: var(--primary-hover); color: #fff; transform: translateY(-2px); }
+    .cta:active { transform: translateY(0); }
+
+    /* =================== SECTIONS =================== */
+    section {
+      padding: clamp(3rem, 6vw, 5rem) 2rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    section h2 {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      font-size: 1.05rem;
+    }
+
+    /* =================== GRID & CARDS =================== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      padding: 1.75rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid transparent;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .card:hover {
+      border-color: rgba(91, 124, 250, 0.25);
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(91, 124, 250, 0.12);
+      border-radius: 10px;
+      color: var(--primary);
+    }
+
+    .card-icon svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .card h3 { margin-bottom: 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* =================== VERTICALS SECTION =================== */
+    .verticals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .vertical-card {
+      background: var(--bg-card);
+      padding: 2rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid transparent;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .vertical-card:hover {
+      border-color: rgba(91, 124, 250, 0.25);
+      transform: translateY(-4px);
+    }
+
+    .vertical-card.featured {
+      border: 1px solid rgba(56, 182, 255, 0.4);
+      background: linear-gradient(135deg, var(--bg-card), rgba(56, 182, 255, 0.06));
+    }
+
+    .vertical-card-emoji {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .vertical-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .vertical-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+
+    .vertical-card .highlight {
+      display: inline;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* =================== WORKFLOW SECTION =================== */
+    .workflow-box {
+      background: var(--bg-card);
+      padding: 2.5rem;
+      border-radius: 16px;
+      border: 1px solid #24284d;
+    }
+
+    .workflow-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .workflow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    .step-number {
+      min-width: 40px;
+      height: 40px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #fff;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .step-desc {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .workflow-result {
+      margin-top: 2rem;
+      padding: 1.25rem 1.5rem;
+      background: rgba(91, 124, 250, 0.08);
+      border-radius: var(--radius);
+      border-left: 4px solid var(--primary);
+    }
+
+    .workflow-result .result-title {
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .workflow-result .result-desc {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* =================== CONTACT FORM =================== */
+    .contact-card {
+      max-width: 600px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      text-align: left;
+    }
+
+    .contact-form label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      background: var(--bg);
+      border: 1px solid #2a2f54;
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .contact-form textarea { resize: vertical; min-height: 100px; }
+    .form-group { display: flex; flex-direction: column; }
+
+    .contact-form button {
+      align-self: center;
+      padding: 0.8rem 2rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .contact-form button:hover { background: var(--primary-hover); transform: translateY(-2px); }
+
+    .contact-email { margin-top: 1.5rem; font-size: 0.9rem; color: var(--muted); }
+
+    /* =================== FOOTER =================== */
+    footer {
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid #24284d;
+    }
+    footer span { color: var(--secondary); }
+
+    /* =================== FOCUS STYLES (a11y) =================== */
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* =================== MOBILE =================== */
+    @media (max-width: 600px) {
+      nav { flex-wrap: wrap; gap: 0.75rem; }
+      .nav-links { gap: 1rem; }
+      .verticals-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="skip-link" data-i18n="skip">Skip to content</a>
+
+  <!-- =================== NAVBAR =================== -->
+  <nav aria-label="Main navigation">
+    <div class="nav-brand">🚀 Rocket29</div>
+    <ul class="nav-links">
+      <li><a href="#services" data-i18n="nav_services">Services</a></li>
+      <li><a href="#verticals" data-i18n="nav_verticals">Verticals</a></li>
+      <li><a href="#process" data-i18n="nav_process">Process</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+      <li>
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" data-lang="it" aria-pressed="false">IT</button>
+          <button class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- =================== HERO =================== -->
+  <header>
+    <h1>🚀 Rocket29</h1>
+    <p data-i18n="hero_text">
+      We build vertical AI agents to automate communications, processes and business decisions.
+      From rapid MVPs to scalable solutions for SMEs and enterprises.
+    </p>
+    <a href="#contact" class="cta" data-i18n="hero_cta">Let's talk</a>
+  </header>
+
+  <!-- =================== MAIN =================== -->
+  <main id="main">
+
+    <!-- =========== SERVICES =========== -->
+    <section id="services">
+      <h2 data-i18n="services_title">What we do</h2>
+      <div class="grid">
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4c0 1.95-1.4 3.58-3.25 3.93L12 22l-.75-12.07A4.001 4.001 0 0 1 12 2z"/><circle cx="12" cy="6" r="1.5"/></svg>
+          </div>
+          <h3 data-i18n="s1_title">Vertical AI Agents</h3>
+          <p data-i18n="s1_text">Specialized solutions for front-desk, customer support, lead management and operations.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3 data-i18n="s2_title">Rapid MVPs</h3>
+          <p data-i18n="s2_text">We validate value in just a few weeks, cutting initial costs and risk.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 0 0-8 0v2"/><circle cx="12" cy="15" r="2"/></svg>
+          </div>
+          <h3 data-i18n="s3_title">Scalable Architecture</h3>
+          <p data-i18n="s3_text">Modular design ready to grow from PoC to enterprise product.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========== VERTICALS =========== -->
+    <section id="verticals">
+      <h2 data-i18n="verticals_title">AI agents already in action</h2>
+      <p class="section-subtitle" data-i18n="verticals_subtitle">A coordinated team of specialized agents that handles 80% of repetitive work. Each one is designed for a specific task.</p>
+
+      <div class="verticals-grid">
+
+        <div class="vertical-card">
+          <div class="vertical-card-emoji" aria-hidden="true">🗂️</div>
+          <h3 data-i18n="v1_title">Receptionist AI</h3>
+          <p><span data-i18n="v1_text">Manages emails, PEC, WhatsApp. Routes documents, requests integrations from clients, answers FAQs.</span> <span class="highlight" data-i18n="v1_highlight">Your front-office, always on.</span></p>
+        </div>
+
+        <div class="vertical-card">
+          <div class="vertical-card-emoji" aria-hidden="true">📊</div>
+          <h3 data-i18n="v2_title">Accountant AI</h3>
+          <p><span data-i18n="v2_text">Records journal entries, reconciles bank statements, checks VAT consistency, archives documents.</span> <span class="highlight" data-i18n="v2_highlight">Zero typos, 100% traceability.</span></p>
+        </div>
+
+        <div class="vertical-card">
+          <div class="vertical-card-emoji" aria-hidden="true">💰</div>
+          <h3 data-i18n="v3_title">Tax & VAT AI</h3>
+          <p><span data-i18n="v3_text">Calculates VAT settlements, fills tax forms, checks fiscal deadlines, prepares electronic files.</span> <span class="highlight" data-i18n="v3_highlight">Secure submission and automatic archiving.</span></p>
+        </div>
+
+        <div class="vertical-card">
+          <div class="vertical-card-emoji" aria-hidden="true">📋</div>
+          <h3 data-i18n="v4_title">Declarations AI</h3>
+          <p><span data-i18n="v4_text">Prepares withholding certificates, tax returns, provisional and final balance sheets.</span> <span class="highlight" data-i18n="v4_highlight">Automatic consistency and reconciliation checks.</span></p>
+        </div>
+
+        <div class="vertical-card">
+          <div class="vertical-card-emoji" aria-hidden="true">📈</div>
+          <h3 data-i18n="v5_title">Analyst AI</h3>
+          <p><span data-i18n="v5_text">Analyzes margins, calculates balance ratios, tax projections, cash flows.</span> <span class="highlight" data-i18n="v5_highlight">Smart dashboards for strategic decisions.</span></p>
+        </div>
+
+        <div class="vertical-card featured">
+          <div class="vertical-card-emoji" aria-hidden="true">🧠</div>
+          <h3 data-i18n="v6_title">Brain Orchestrator</h3>
+          <p><span data-i18n="v6_text">Coordinates all agents, anticipates deadlines, detects inconsistencies and conflicts, optimizes workflow.</span> <span class="highlight" data-i18n="v6_highlight">The central intelligence that governs everything and alerts you only when your decision is needed.</span></p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========== WORKFLOW EXAMPLE =========== -->
+    <section id="workflow">
+      <h2 data-i18n="workflow_title">How it works in practice</h2>
+      <p class="section-subtitle" data-i18n="workflow_subtitle">A real example of an automated workflow, from document receipt to final recording.</p>
+
+      <div class="workflow-box">
+        <div class="workflow-steps">
+
+          <div class="workflow-step">
+            <div class="step-number">1</div>
+            <div>
+              <div class="step-title" data-i18n="wf1_title">Client sends invoice via PEC</div>
+              <div class="step-desc" data-i18n="wf1_text">Receptionist AI receives it, identifies the document type and routes it.</div>
+            </div>
+          </div>
+
+          <div class="workflow-step">
+            <div class="step-number">2</div>
+            <div>
+              <div class="step-title" data-i18n="wf2_title">Accountant AI records and reconciles</div>
+              <div class="step-desc" data-i18n="wf2_text">Extracts data, verifies accuracy, records the journal entry and archives.</div>
+            </div>
+          </div>
+
+          <div class="workflow-step">
+            <div class="step-number">3</div>
+            <div>
+              <div class="step-title" data-i18n="wf3_title">Tax & VAT AI calculates and prepares</div>
+              <div class="step-desc" data-i18n="wf3_text">Aggregates VAT data, prepares forms and makes them available for submission.</div>
+            </div>
+          </div>
+
+          <div class="workflow-step">
+            <div class="step-number">4</div>
+            <div>
+              <div class="step-title" data-i18n="wf4_title">Brain Orchestrator verifies and notifies</div>
+              <div class="step-desc" data-i18n="wf4_text">Checks consistency, prevents conflicts and alerts the accountant only if necessary.</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="workflow-result">
+          <div class="result-title" data-i18n="wf_result_title">Total time: 3 minutes (vs. 25 minutes manually)</div>
+          <div class="result-desc" data-i18n="wf_result_text">No human intervention. No errors. Always tracked.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========== PROCESS =========== -->
+    <section id="process">
+      <h2 data-i18n="process_title">How we work</h2>
+      <div class="grid">
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h3 data-i18n="p1_title">1. Analysis</h3>
+          <p data-i18n="p1_text">We identify repetitive processes, bottlenecks and success metrics.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </div>
+          <h3 data-i18n="p2_title">2. Prototype</h3>
+          <p data-i18n="p2_text">We build a working agent with clear workflows and guardrails.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <h3 data-i18n="p3_title">3. Iteration</h3>
+          <p data-i18n="p3_text">We improve the system based on real data and user feedback.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========== CONTACT =========== -->
+    <section id="contact">
+      <h2 data-i18n="contact_title">Contact us</h2>
+      <div class="card contact-card">
+        <p data-i18n="contact_text">Want to find out if an AI agent can help your business? Write to us and let's evaluate an MVP together.</p>
+
+        <form class="contact-form" action="#" method="POST" onsubmit="return false;">
+          <div class="form-group">
+            <label for="name" data-i18n="form_name">Name</label>
+            <input type="text" id="name" name="name" required />
+          </div>
+          <div class="form-group">
+            <label for="email" data-i18n="form_email">Email</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          <div class="form-group">
+            <label for="message" data-i18n="form_message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button type="submit" data-i18n="form_submit">Send</button>
+        </form>
+
+        <p class="contact-email">
+          <span data-i18n="contact_or">Or write directly to</span>
+          <a href="mailto:info@rocket29.ai">info@rocket29.ai</a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================== FOOTER =================== -->
+  <footer>
+    &copy; <span id="year"></span> Rocket29 &middot; AI Agents for Business
+  </footer>
+
+  <!-- =================== i18n + SCRIPTS =================== -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const translations = {
+      en: {
+        skip: "Skip to content",
+        nav_services: "Services",
+        nav_verticals: "Verticals",
+        nav_process: "Process",
+        nav_contact: "Contact",
+        hero_text: "We build vertical AI agents to automate communications, processes and business decisions. From rapid MVPs to scalable solutions for SMEs and enterprises.",
+        hero_cta: "Let's talk",
+        services_title: "What we do",
+        s1_title: "Vertical AI Agents",
+        s1_text: "Specialized solutions for front-desk, customer support, lead management and operations.",
+        s2_title: "Rapid MVPs",
+        s2_text: "We validate value in just a few weeks, cutting initial costs and risk.",
+        s3_title: "Scalable Architecture",
+        s3_text: "Modular design ready to grow from PoC to enterprise product.",
+        verticals_title: "AI agents already in action",
+        verticals_subtitle: "A coordinated team of specialized agents that handles 80% of repetitive work. Each one is designed for a specific task.",
+        v1_title: "Receptionist AI",
+        v1_text: "Manages emails, PEC, WhatsApp. Routes documents, requests integrations from clients, answers FAQs.",
+        v1_highlight: "Your front-office, always on.",
+        v2_title: "Accountant AI",
+        v2_text: "Records journal entries, reconciles bank statements, checks VAT consistency, archives documents.",
+        v2_highlight: "Zero typos, 100% traceability.",
+        v3_title: "Tax & VAT AI",
+        v3_text: "Calculates VAT settlements, fills tax forms, checks fiscal deadlines, prepares electronic files.",
+        v3_highlight: "Secure submission and automatic archiving.",
+        v4_title: "Declarations AI",
+        v4_text: "Prepares withholding certificates, tax returns, provisional and final balance sheets.",
+        v4_highlight: "Automatic consistency and reconciliation checks.",
+        v5_title: "Analyst AI",
+        v5_text: "Analyzes margins, calculates balance ratios, tax projections, cash flows.",
+        v5_highlight: "Smart dashboards for strategic decisions.",
+        v6_title: "Brain Orchestrator",
+        v6_text: "Coordinates all agents, anticipates deadlines, detects inconsistencies and conflicts, optimizes workflow.",
+        v6_highlight: "The central intelligence that governs everything and alerts you only when your decision is needed.",
+        workflow_title: "How it works in practice",
+        workflow_subtitle: "A real example of an automated workflow, from document receipt to final recording.",
+        wf1_title: "Client sends invoice via PEC",
+        wf1_text: "Receptionist AI receives it, identifies the document type and routes it.",
+        wf2_title: "Accountant AI records and reconciles",
+        wf2_text: "Extracts data, verifies accuracy, records the journal entry and archives.",
+        wf3_title: "Tax & VAT AI calculates and prepares",
+        wf3_text: "Aggregates VAT data, prepares forms and makes them available for submission.",
+        wf4_title: "Brain Orchestrator verifies and notifies",
+        wf4_text: "Checks consistency, prevents conflicts and alerts the accountant only if necessary.",
+        wf_result_title: "Total time: 3 minutes (vs. 25 minutes manually)",
+        wf_result_text: "No human intervention. No errors. Always tracked.",
+        process_title: "How we work",
+        p1_title: "1. Analysis",
+        p1_text: "We identify repetitive processes, bottlenecks and success metrics.",
+        p2_title: "2. Prototype",
+        p2_text: "We build a working agent with clear workflows and guardrails.",
+        p3_title: "3. Iteration",
+        p3_text: "We improve the system based on real data and user feedback.",
+        contact_title: "Contact us",
+        contact_text: "Want to find out if an AI agent can help your business? Write to us and let's evaluate an MVP together.",
+        form_name: "Name",
+        form_email: "Email",
+        form_message: "Message",
+        form_submit: "Send",
+        contact_or: "Or write directly to"
+      },
+      it: {
+        skip: "Vai al contenuto",
+        nav_services: "Servizi",
+        nav_verticals: "Verticali",
+        nav_process: "Processo",
+        nav_contact: "Contatti",
+        hero_text: "Costruiamo agenti AI verticali per automatizzare comunicazioni, processi e decisioni di business. Dal MVP rapido a soluzioni scalabili per PMI e aziende strutturate.",
+        hero_cta: "Parliamone",
+        services_title: "Cosa facciamo",
+        s1_title: "Agenti AI Verticali",
+        s1_text: "Soluzioni specializzate per segreteria, supporto clienti, lead management e operations.",
+        s2_title: "MVP Rapidi",
+        s2_text: "Validiamo il valore in poche settimane, riducendo costi e rischio iniziale.",
+        s3_title: "Architetture Scalabili",
+        s3_text: "Design modulare pronto per crescere da PoC a prodotto enterprise.",
+        verticals_title: "Agenti AI già in azione",
+        verticals_subtitle: "Un team coordinato di agenti specializzati che gestisce l'80% del lavoro ripetitivo. Ognuno è progettato per un compito specifico.",
+        v1_title: "Receptionist AI",
+        v1_text: "Gestisce email, PEC, WhatsApp. Smista documenti, richiede integrazioni ai clienti, risponde a domande frequenti.",
+        v1_highlight: "Il tuo front-office sempre attivo.",
+        v2_title: "Contabile AI",
+        v2_text: "Registra in prima nota, riconcilia estratti conto, verifica coerenza IVA, archivia documenti.",
+        v2_highlight: "Zero errori di digitazione, 100% tracciabilità.",
+        v3_title: "F24 & IVA AI",
+        v3_text: "Calcola liquidazioni IVA, compila F24, verifica scadenze fiscali, prepara files telematici.",
+        v3_highlight: "Invio sicuro e archivio automatico.",
+        v4_title: "Dichiarazioni AI",
+        v4_text: "Prepara CU, modelli 770, dichiarazioni redditi, bilanci provvisori e definitivi.",
+        v4_highlight: "Verifica automatica di congruità e quadrature.",
+        v5_title: "Analyst AI",
+        v5_text: "Analizza margini, calcola indici di bilancio, proiezioni fiscali, flussi di cassa.",
+        v5_highlight: "Dashboard intelligenti per decisioni strategiche.",
+        v6_title: "Brain Orchestrator",
+        v6_text: "Coordina gli agenti, anticipa scadenze, rileva incongruenze e conflitti, ottimizza il workflow.",
+        v6_highlight: "L'intelligenza centrale che governa tutto e ti avvisa solo quando serve la tua decisione.",
+        workflow_title: "Come funziona in pratica",
+        workflow_subtitle: "Un esempio concreto di workflow automatizzato, dal ricevimento del documento alla registrazione finale.",
+        wf1_title: "Cliente invia fattura via PEC",
+        wf1_text: "Receptionist AI riceve, identifica il tipo di documento e lo smista.",
+        wf2_title: "Contabile AI registra e riconcilia",
+        wf2_text: "Estrae i dati, verifica la correttezza, registra in prima nota e archivia.",
+        wf3_title: "F24 & IVA AI calcola e prepara",
+        wf3_text: "Aggrega i dati IVA, prepara i modelli e li rende disponibili per l'invio.",
+        wf4_title: "Brain Orchestrator verifica e notifica",
+        wf4_text: "Controlla la coerenza, previene conflitti e avvisa il commercialista solo se necessario.",
+        wf_result_title: "Tempo totale: 3 minuti (vs. 25 minuti manuale)",
+        wf_result_text: "Senza intervento umano. Senza errori. Sempre tracciato.",
+        process_title: "Come lavoriamo",
+        p1_title: "1. Analisi",
+        p1_text: "Identifichiamo processi ripetitivi, colli di bottiglia e metriche di successo.",
+        p2_title: "2. Prototipo",
+        p2_text: "Costruiamo un agente funzionante con flussi chiari e guardrail.",
+        p3_title: "3. Iterazione",
+        p3_text: "Miglioriamo il sistema in base ai dati reali e al feedback degli utenti.",
+        contact_title: "Contatti",
+        contact_text: "Vuoi capire se un agente AI può aiutare il tuo business? Scrivici e valutiamo insieme un MVP.",
+        form_name: "Nome",
+        form_email: "Email",
+        form_message: "Messaggio",
+        form_submit: "Invia",
+        contact_or: "Oppure scrivi direttamente a"
+      },
+      fr: {
+        skip: "Aller au contenu",
+        nav_services: "Services",
+        nav_verticals: "Verticaux",
+        nav_process: "Processus",
+        nav_contact: "Contact",
+        hero_text: "Nous construisons des agents IA verticaux pour automatiser les communications, les processus et les décisions métier. Du MVP rapide aux solutions évolutives pour PME et grandes entreprises.",
+        hero_cta: "Parlons-en",
+        services_title: "Ce que nous faisons",
+        s1_title: "Agents IA Verticaux",
+        s1_text: "Solutions spécialisées pour l'accueil, le support client, la gestion des leads et les opérations.",
+        s2_title: "MVP Rapides",
+        s2_text: "Nous validons la valeur en quelques semaines, en réduisant les coûts et les risques initiaux.",
+        s3_title: "Architecture Évolutive",
+        s3_text: "Conception modulaire prête à évoluer du PoC au produit entreprise.",
+        verticals_title: "Agents IA déjà en action",
+        verticals_subtitle: "Une équipe coordonnée d'agents spécialisés qui gère 80% du travail répétitif. Chacun est conçu pour une tâche spécifique.",
+        v1_title: "Receptionist AI",
+        v1_text: "Gère les emails, PEC, WhatsApp. Trie les documents, demande des compléments aux clients, répond aux questions fréquentes.",
+        v1_highlight: "Votre accueil, toujours actif.",
+        v2_title: "Comptable AI",
+        v2_text: "Enregistre les écritures, rapproche les relevés bancaires, vérifie la cohérence TVA, archive les documents.",
+        v2_highlight: "Zéro erreur de saisie, 100% traçabilité.",
+        v3_title: "Fiscalité & TVA AI",
+        v3_text: "Calcule les déclarations de TVA, remplit les formulaires fiscaux, vérifie les échéances, prépare les fichiers électroniques.",
+        v3_highlight: "Envoi sécurisé et archivage automatique.",
+        v4_title: "Déclarations AI",
+        v4_text: "Prépare les attestations, déclarations de revenus, bilans provisoires et définitifs.",
+        v4_highlight: "Vérification automatique de cohérence et rapprochement.",
+        v5_title: "Analyst AI",
+        v5_text: "Analyse les marges, calcule les ratios de bilan, projections fiscales, flux de trésorerie.",
+        v5_highlight: "Tableaux de bord intelligents pour décisions stratégiques.",
+        v6_title: "Brain Orchestrator",
+        v6_text: "Coordonne tous les agents, anticipe les échéances, détecte les incohérences et conflits, optimise le flux de travail.",
+        v6_highlight: "L'intelligence centrale qui gouverne tout et vous alerte uniquement quand votre décision est nécessaire.",
+        workflow_title: "Comment ça marche en pratique",
+        workflow_subtitle: "Un exemple concret de flux automatisé, de la réception du document à l'enregistrement final.",
+        wf1_title: "Le client envoie une facture par PEC",
+        wf1_text: "Receptionist AI la reçoit, identifie le type de document et le dirige.",
+        wf2_title: "Comptable AI enregistre et rapproche",
+        wf2_text: "Extrait les données, vérifie l'exactitude, enregistre l'écriture et archive.",
+        wf3_title: "Fiscalité & TVA AI calcule et prépare",
+        wf3_text: "Agrège les données TVA, prépare les formulaires et les rend disponibles pour l'envoi.",
+        wf4_title: "Brain Orchestrator vérifie et notifie",
+        wf4_text: "Contrôle la cohérence, prévient les conflits et alerte le comptable uniquement si nécessaire.",
+        wf_result_title: "Temps total : 3 minutes (vs. 25 minutes manuellement)",
+        wf_result_text: "Sans intervention humaine. Sans erreurs. Toujours tracé.",
+        process_title: "Comment nous travaillons",
+        p1_title: "1. Analyse",
+        p1_text: "Nous identifions les processus répétitifs, les goulots d'étranglement et les indicateurs de succès.",
+        p2_title: "2. Prototype",
+        p2_text: "Nous construisons un agent fonctionnel avec des flux clairs et des garde-fous.",
+        p3_title: "3. Itération",
+        p3_text: "Nous améliorons le système en fonction des données réelles et des retours utilisateurs.",
+        contact_title: "Contactez-nous",
+        contact_text: "Vous souhaitez savoir si un agent IA peut aider votre entreprise ? Écrivez-nous et évaluons ensemble un MVP.",
+        form_name: "Nom",
+        form_email: "Email",
+        form_message: "Message",
+        form_submit: "Envoyer",
+        contact_or: "Ou écrivez directement à"
+      }
+    };
+
+    function setLanguage(lang) {
+      const t = translations[lang];
+      if (!t) return;
+
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
+
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', t.hero_text);
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const isActive = btn.dataset.lang === lang;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive);
+      });
+
+      try { localStorage.setItem('r29_lang', lang); } catch(e) {}
+    }
+
+    (function() {
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+      });
+
+      let savedLang;
+      try { savedLang = localStorage.getItem('r29_lang'); } catch(e) {}
+
+      if (savedLang && translations[savedLang]) {
+        setLanguage(savedLang);
+      } else {
+        const browserLang = (navigator.language || '').slice(0, 2).toLowerCase();
+        setLanguage(translations[browserLang] ? browserLang : 'en');
+      }
+    })();
+  </script>
+
+</body>
+</html>

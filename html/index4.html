@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudioAI — Il futuro dello studio commercialista</title>
+
+    <style>
+        /* --------------------------------------------------
+           FONT — stile Apple
+        -------------------------------------------------- */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        :root {
+            --bg: #000;
+            --text: #fff;
+            --text-dim: #cfcfcf;
+            --primary: #38b6ff;
+        }
+
+        body {
+            background: var(--bg);
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* --------------------------------------------------
+           GLOBAL ANIMATIONS
+        -------------------------------------------------- */
+        .fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+
+        .fade.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .parallax {
+            transform: translateY(0px);
+            transition: transform 0.5s ease-out;
+        }
+
+        /* --------------------------------------------------
+           HEADER + LOGO
+        -------------------------------------------------- */
+        header {
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            position: fixed;
+            top: 0;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo svg {
+            width: 38px;
+            height: 38px;
+        }
+
+        .logo-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* --------------------------------------------------
+           HERO SECTION
+        -------------------------------------------------- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 40px;
+            margin-top: 40px;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            max-width: 700px;
+            line-height: 1.6;
+            color: var(--text-dim);
+        }
+
+        .cta {
+            margin-top: 40px;
+        }
+
+        .cta button {
+            padding: 15px 35px;
+            background: var(--primary);
+            border: none;
+            border-radius: 50px;
+            color: #000;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .cta button:hover {
+            opacity: 0.8;
+        }
+
+        /* --------------------------------------------------
+           SECTION
+        -------------------------------------------------- */
+        section {
+            padding: 120px 40px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 25px;
+        }
+
+        .section-desc {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 700px;
+            line-height: 1.7;
+        }
+
+        /* --------------------------------------------------
+           FEATURES GRID
+        -------------------------------------------------- */
+        .grid {
+            margin-top: 60px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: #111;
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid #222;
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: #151515;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .card-text {
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        /* --------------------------------------------------
+           CARD HIGHLIGHTS - Frasi finali evidenziate
+        -------------------------------------------------- */
+
+        /* OPZIONI CON COLORE BIANCO */
+
+        /* Opzione 1: Semplicemente grassetto */
+        .option1-highlight {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* Opzione 2: Grassetto + dimensione aumentata */
+        .option2-highlight {
+            font-weight: 600;
+            font-size: 1.05em;
+            color: var(--text);
+        }
+
+        /* Opzione 3: Grassetto + Spaziatura + italic */
+        .option3-highlight {
+            display: inline-block;
+            margin-top: 8px;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--text);
+            letter-spacing: 0.3px;
+        }
+
+        /* OPZIONI CON COLORE PRIMARIO (AZZURRO) */
+
+        /* Opzione 4: Grassetto + dimensione aumentata */
+        .option4-highlight {
+            font-weight: 600;
+            font-size: 1.05em;
+            color: var(--primary);
+        }
+
+        /* Opzione 5: Spaziatura + grassetto + leggera evidenza */
+        .option5-highlight {
+            display: inline-block;
+            margin-top: 8px;
+            font-weight: 600;
+            color: var(--primary);
+            letter-spacing: 0.3px;
+        }
+
+        /* Opzione 6: Separatore con linea */
+        .option6-highlight {
+            display: block;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(56, 182, 255, 0.3);
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* --------------------------------------------------
+           FINAL CTA
+        -------------------------------------------------- */
+        .final-cta {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .final-cta button {
+            padding: 18px 50px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            background: var(--primary);
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        footer {
+            padding: 60px 40px;
+            color: var(--text-dim);
+            text-align: center;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- --------------------------------------------------
+         HEADER + LOGO (SVG Apple Style)
+    -------------------------------------------------- -->
+    <header>
+        <div class="logo">
+            <!-- LOGO StudioAI (minimal, Apple style) -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="white">
+                <circle cx="32" cy="32" r="30" stroke="white" stroke-width="3" fill="none" />
+                <path d="M20 34c2-10 22-10 24 0s-4 16-12 16-14-6-12-16z" fill="white" />
+                <circle cx="26" cy="28" r="3" fill="black" />
+                <circle cx="38" cy="28" r="3" fill="black" />
+            </svg>
+
+            <div class="logo-title">StudioAI</div>
+        </div>
+    </header>
+
+    <!-- --------------------------------------------------
+         HERO SECTION
+    -------------------------------------------------- -->
+    <div class="hero fade" id="hero">
+        <div class="parallax">
+            <h1 class="hero-title">Il futuro dello studio commercialista.</h1>
+            <p class="hero-subtitle">
+                Un team di agenti intelligenti che lavora al posto tuo: contabilità, IVA, F24,
+                dichiarazioni, documenti, clienti. Tutto in automatico. Sempre.
+            </p>
+
+            <div class="cta">
+                <button onclick="scrollToSection('features')">Scopri come funziona</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- --------------------------------------------------
+         FEATURES SECTION
+    -------------------------------------------------- -->
+    <section id="features" class="fade">
+        <h2 class="section-title">Non è un software. È un team.</h2>
+        <p class="section-desc">
+            StudioAI sostituisce l'80% del lavoro di uno studio commerciale.
+            Ogni agente è progettato per svolgere compiti diversi: dai task semplici e ripetitivi
+            (archiviazione, smistamento, registrazioni) alle attività complesse che richiedono
+            precisione millimetrica (calcoli fiscali, bilanci, dichiarazioni). Tutto sincronizzato in tempo reale.
+        </p>
+
+        <div class="grid">
+            <div class="card fade">
+                <div class="card-title">🗂️ Receptionist AI</div>
+                <div class="card-text">
+                    Gestisce email, PEC, WhatsApp. Smista documenti, richiede integrazioni ai clienti,
+                    risponde a domande frequenti. <span class="option1-highlight">Il tuo front-office sempre
+                        attivo.</span>
+                </div>
+            </div>
+
+            <div class="card fade">
+                <div class="card-title">📊 Contabile AI</div>
+                <div class="card-text">
+                    Registra in prima nota, riconcilia estratti conto, verifica coerenza IVA,
+                    archivia documenti. <span class="option2-highlight">Zero errori di digitazione, 100%
+                        tracciabilità.</span>
+                </div>
+            </div>
+
+            <div class="card fade">
+                <div class="card-title">💰 F24 & IVA AI</div>
+                <div class="card-text">
+                    Calcola liquidazioni IVA, compila F24, verifica scadenze fiscali,
+                    prepara files telematici. <span class="option3-highlight">Invio sicuro e archivio automatico.</span>
+                </div>
+            </div>
+
+            <div class="card fade">
+                <div class="card-title">📋 Dichiarazioni AI</div>
+                <div class="card-text">
+                    Prepara CU, modelli 770, dichiarazioni redditi, bilanci provvisori e definitivi.
+                    <span class="option4-highlight">Verifica automatica di congruità e quadrature.</span>
+                </div>
+            </div>
+
+            <div class="card fade">
+                <div class="card-title">📈 Analyst AI</div>
+                <div class="card-text">
+                    Analizza margini, calcola indici di bilancio, proiezioni fiscali, flussi di cassa.
+                    <span class="option5-highlight">Dashboard intelligenti per decisioni strategiche.</span>
+                </div>
+            </div>
+
+            <div class="card fade" style="border: 2px solid var(--primary); background: rgba(56, 182, 255, 0.05);">
+                <div class="card-title">🧠 Brain Orchestrator</div>
+                <div class="card-text">
+                    <strong style="font-style: italic;">Previene errori prima che accadano.</strong>
+                    Coordina gli agenti, anticipa scadenze, rileva incongruenze e conflitti,
+                    ottimizza il workflow.
+                    <span class="option6-highlight">L'intelligenza centrale che governa tutto e ti avvisa solo quando
+                        serve la tua decisione.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- --------------------------------------------------
+         USE CASE SECTION
+    -------------------------------------------------- -->
+    <section id="usecase" class="fade">
+        <h2 class="section-title">Come funziona in pratica</h2>
+        <p class="section-desc" style="margin-bottom: 40px;">
+            Un esempio concreto di workflow automatizzato, dal ricevimento del documento alla registrazione finale.
+        </p>
+
+        <div style="background: #111; padding: 40px; border-radius: 20px; border: 1px solid #222;">
+            <div style="display: flex; flex-direction: column; gap: 25px;">
+                <div style="display: flex; align-items: start; gap: 20px;">
+                    <div
+                        style="min-width: 40px; height: 40px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #000;">
+                        1</div>
+                    <div>
+                        <div style="font-weight: 600; margin-bottom: 5px;">Cliente invia fattura via PEC</div>
+                        <div style="color: var(--text-dim); font-size: 0.95rem;">Receptionist AI riceve, identifica il
+                            tipo di documento e lo smista</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: start; gap: 20px;">
+                    <div
+                        style="min-width: 40px; height: 40px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #000;">
+                        2</div>
+                    <div>
+                        <div style="font-weight: 600; margin-bottom: 5px;">Contabile AI registra e riconcilia</div>
+                        <div style="color: var(--text-dim); font-size: 0.95rem;">Estrae i dati, verifica la correttezza,
+                            registra in prima nota e archivia</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: start; gap: 20px;">
+                    <div
+                        style="min-width: 40px; height: 40px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #000;">
+                        3</div>
+                    <div>
+                        <div style="font-weight: 600; margin-bottom: 5px;">F24 & IVA AI calcola e prepara</div>
+                        <div style="color: var(--text-dim); font-size: 0.95rem;">Aggrega i dati IVA, prepara i modelli e
+                            li rende disponibili per l'invio</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: start; gap: 20px;">
+                    <div
+                        style="min-width: 40px; height: 40px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #000;">
+                        4</div>
+                    <div>
+                        <div style="font-weight: 600; margin-bottom: 5px;">Brain Orchestrator verifica e notifica</div>
+                        <div style="color: var(--text-dim); font-size: 0.95rem;">Controlla la coerenza, previene
+                            conflitti e avvisa il commercialista solo se necessario</div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                style="margin-top: 30px; padding: 20px; background: rgba(56, 182, 255, 0.1); border-radius: 12px; border-left: 4px solid var(--primary);">
+                <div style="font-weight: 600; margin-bottom: 8px;">⏱️ Tempo totale: 3 minuti (vs. 25 minuti manuale)
+                </div>
+                <div style="color: var(--text-dim); font-size: 0.95rem;">Senza intervento umano. Senza errori. Sempre
+                    tracciato.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --------------------------------------------------
+         METRICS SECTION
+    -------------------------------------------------- -->
+    <section id="metrics" class="fade" style="padding-top: 60px;">
+        <h2 class="section-title">Massima precisione. Risultati strabilianti.</h2>
+        <p class="section-desc">
+            Ogni agente AI è specializzato in compiti specifici che esegue con precisione chirurgica.
+            Non si tratta solo di automazione: è intelligenza applicata al lavoro dello studio.
+        </p>
+
+        <div class="grid" style="margin-top: 40px;">
+            <div class="card fade" style="text-align: center;">
+                <div style="font-size: 3rem; font-weight: 700; color: var(--primary); margin-bottom: 10px;">85%</div>
+                <div class="card-text">Riduzione del tempo su attività ripetitive</div>
+            </div>
+
+            <div class="card fade" style="text-align: center;">
+                <div style="font-size: 3rem; font-weight: 700; color: var(--primary); margin-bottom: 10px;">99.9%</div>
+                <div class="card-text">Precisione nei calcoli e registrazioni</div>
+            </div>
+
+            <div class="card fade" style="text-align: center;">
+                <div style="font-size: 3rem; font-weight: 700; color: var(--primary); margin-bottom: 10px;">24/7</div>
+                <div class="card-text">Operatività continua, senza pause</div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- --------------------------------------------------
+         HUMAN CONTROL SECTION
+    -------------------------------------------------- -->
+    <section id="control" class="fade" style="padding-top: 80px;">
+        <h2 class="section-title">Tu sei sempre il pilota.</h2>
+        <p class="section-desc" style="margin-bottom: 50px;">
+            StudioAI non sostituisce il commercialista. Lo libera dal lavoro ripetitivo per permettergli
+            di concentrarsi su ciò che conta: la consulenza strategica e la relazione con i clienti.
+        </p>
+
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+            <div class="card fade">
+                <div style="font-size: 2.5rem; margin-bottom: 15px;">✓</div>
+                <div class="card-title" style="margin-bottom: 12px;">Supervisione intelligente</div>
+                <div class="card-text">
+                    Il Brain Orchestrator monitora ogni operazione in tempo reale.
+                    <strong>Previene errori, incongruenze e conflitti prima che si verifichino.</strong>
+                    Ti notifica solo quando serve la tua approvazione.
+                </div>
+            </div>
+
+            <div class="card fade">
+                <div style="font-size: 2.5rem; margin-bottom: 15px;">👤</div>
+                <div class="card-title" style="margin-bottom: 12px;">Controllo totale</div>
+                <div class="card-text">
+                    Decidi tu il livello di automazione. Puoi configurare quali operazioni
+                    richiedono sempre la tua approvazione. <strong>L'ultima parola è sempre la tua.</strong>
+                </div>
+            </div>
+
+            <div class="card fade">
+                <div style="font-size: 2.5rem; margin-bottom: 15px;">🔍</div>
+                <div class="card-title" style="margin-bottom: 12px;">Tracciabilità completa</div>
+                <div class="card-text">
+                    Ogni azione degli agenti è registrata e verificabile.
+                    Audit trail completo, modifiche tracciate, documenti archiviati.
+                    Zero scatole nere.
+                </div>
+            </div>
+        </div>
+
+        <div
+            style="margin-top: 50px; padding: 35px; background: rgba(56, 182, 255, 0.08); border-radius: 16px; border-left: 5px solid var(--primary);">
+            <div style="font-size: 1.2rem; font-weight: 600; margin-bottom: 12px; color: var(--primary);">💡 Filosofia
+                StudioAI</div>
+            <div style="line-height: 1.8; color: var(--text);">
+                Gli agenti AI eseguono ogni compito con accuratezza impeccabile, dal più semplice al più complesso.
+                Il Brain Orchestrator previene errori e ottimizza il flusso.
+                <strong>Tu mantieni il controllo strategico e prendi le decisioni che contano.</strong>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- --------------------------------------------------
+         FINAL CTA SECTION
+    -------------------------------------------------- -->
+    <section class="fade" style="text-align: center; padding-top: 80px;">
+        <h2 class="section-title">Pronto a trasformare il tuo studio?</h2>
+        <p class="section-desc" style="margin: 20px auto 40px auto; text-align: center;">
+            Prenota 30 minuti per vedere dal vivo come risparmiare 20+ ore ogni settimana.
+        </p>
+        <div class="final-cta fade">
+            <button onclick="alert('Demo prenotata! Verrai contattato a breve.')">
+                Prenota una demo gratuita
+            </button>
+        </div>
+    </section>
+
+    <footer>
+        © 2025 Rocket29 — Tutti i diritti riservati.
+    </footer>
+
+    <!-- --------------------------------------------------
+         JS — scroll smooth + fade-in on scroll + parallax
+    -------------------------------------------------- -->
+    <script>
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Fade-in elements
+        const fades = document.querySelectorAll('.fade');
+        const fadeIn = () => {
+            fades.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.classList.add('show');
+                }
+            });
+        };
+        fadeIn();
+        window.addEventListener('scroll', fadeIn);
+
+        // Parallax effect in hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const parallax = document.querySelector('.parallax');
+            parallax.style.transform = `translateY(${scrolled * 0.3}px)`;
+        });
+    </script>
+</body>
+
+</html>

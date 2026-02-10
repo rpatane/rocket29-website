@@ -1,0 +1,9 @@
+# Ignora i dati del database
+db_data/
+
+# Ignora file di configurazione con password
+.env
+
+# File di sistema
+.DS_Store
+Thumbs.db
